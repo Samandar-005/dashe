@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для самой лучшей Даши на свете! ❤️</title>
+    <style>
+        :root {
+            --bg-pink: #ffe4e1;
+            --light-pink: #ffb6c1;
+            --bubble-pink: #ffc0cb;
+            --hot-pink: #ff69b4;
+            --deep-pink: #ff1493;
+            --white: #ffffff;
+            --text-color: #4a1525;
+            --shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feecee 100%);
+            background-size: 300% 300%;
+            animation: gradientMoving 12s ease infinite;
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 60px;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientMoving {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Стартовый экран для автоплея музыки */
+        #start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .start-title {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-weight: 800;
+        }
+
+        /* Падающие и взлетающие сердечки */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2); opacity: 0; }
+        }
+
+        /* Шапка */
+        header {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 4.2rem;
+            color: #6a093a;
+            text-shadow: 2px 2px 0 #fff, 5px 5px 15px rgba(255, 20, 147, 0.3);
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: var(--deep-pink);
+            font-weight: 700;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* Плеер */
+        .player-box {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 25px;
+            max-width: 500px;
+            margin: -30px auto 50px auto;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .player-box h3 {
+            color: #6a093a;
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+            accent-color: var(--hot-pink);
+        }
+
+        /* Контентная зона */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-top: 6px solid var(--hot-pink);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+        }
+
+        .card h4 {
+            color: #6a093a;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #7a2646;
+        }
+
+        /* Интерактив */
+        .interactive {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 40px 20px;
+            margin: 50px 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .interactive h2 {
+            color: #6a093a;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--hot-pink), var(--deep-pink));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 30px rgba(255, 20, 147, 0.6);
+        }
+
+        #output {
+            font-size: 1.6rem;
+            margin-top: 25px;
+            color: #6a093a;
+            font-weight: bold;
+            min-height: 50px;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        /* Список причин */
+        .reasons-box {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .reasons-box h2 {
+            color: #6a093a;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+
+        .reasons-box ul {
+            list-style: none;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .reasons-box li {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            font-size: 1.05rem;
+            border-left: 5px solid var(--hot-pink);
+            color: #6a093a;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .reasons-box li:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--hot-pink); border-radius: 10px; }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-weight: 700;
+            color: #6a093a;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Стартовый экран -->
+    <div id="start-screen">
+        <h1 class="start-title">Сюрприз для Даши! 💖</h1>
+        <button class="btn" style="font-size: 1.4rem;" onclick="startMagic()">Открыть 🌸</button>
+    </div>
+
+    <!-- Аудио плеер -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <h1 class="title">Даша — Лучшая! ❤️</h1>
+        <div class="subtitle">I Love You • Me & You вайб</div>
+    </header>
+
+    <div class="player-box">
+        <h3>🎵 Твой Плейлист</h3>
+        <p style="color: #7a2646; font-size: 0.95rem;">Включай музыку и читай дальше:</p>
+        
+        <audio id="player-controls" controls loop></audio>
+        <p style="font-size: 0.8rem; color: #8a4b62; margin-top: 10px;">⚠️ Чтобы трек играл, закинь песню в папку к сайту под именем: <b>music.mp3</b></p>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+            <div class="card">
+                <h4>✨ Самый лучший вайб</h4>
+                <p>С Дашей каждая минута наполнена смехом и позитивом. Она умеет разогнать любую грусть одной фразой и поднять настроение.</p>
+            </div>
+            <div class="card">
+                <h4>🌸 Искренность</h4>
+                <p>Даша — это человек, который ценит честность. Настоящая, открытая, без лишних масок, с ней всегда можно поговорить по душам.</p>
+            </div>
+            <div class="card">
+                <h4>🔥 Стиль и Эстетика</h4>
+                <p>Её вкус и улыбка — это просто 100 из 10. Она делает этот мир ярче просто своим присутствием в сети и классным общением.</p>
+            </div>
+        </div>
+
+        <div class="interactive">
+            <h2>Генератор комплиментов для Даши</h2>
+            <button class="btn" onclick="getLove()">Нажми сюда! 💕</button>
+            <div id="output">Жду твоего клика... 👀</div>
+        </div>
+
+        <div class="reasons-box">
+            <h2>📜 200 причин, почему ты уникальна</h2>
+            <ul id="reasons-list">
+                <li>1. Потому что твоя улыбка делает любой день ярче.</li>
+                <li>2. Because у тебя нереальный музыкальный вкус.</li>
+                <li>3. Потому что с тобой можно быть собой на все 100%.</li>
+                <li>4. Потому что ты умеешь слушать и давать лучшие советы.</li>
+                <li>5. Потому что ты даришь самые крутые и искренние эмоции.</li>
+                <li>6. Потому что ты уникальная и неповторимая личность.</li>
+                <li>7. Потому что ты понимаешь мемы и шутки с полуслова.</li>
+                <li>8. Потому что твоя поддержка мотивирует двигаться дальше.</li>
+                <li>9. Потому что ты никогда не бросишь в трудную минуту.</li>
+                <li>10. Потому что ты — настоящее яркое солнышко.</li>
+            </ul>
+        </div>
+        
+        <footer>Создано для Даши • 2026 💗</footer>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const startScreen = document.getElementById('start-screen');
+
+        function startMagic() {
+            startScreen.style.opacity = '0';
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+            }, 800);
+            
+            // Синхронизируем скрытый плеер с видимым контроллером
+            const visibleAudio = document.getElementById('player-controls');
+            visibleAudio.src = "music.mp3";
+            visibleAudio.volume = 0.4;
+            visibleAudio.play().catch(e => console.log("Музыка запустится после клика по плееру"));
+            
+            // Запускаем фоновые редкие сердечки
+            setInterval(spawnBackgroundHeart, 400);
+        }
+
+        const phrases = [
+            "Даша — это 100000/10! 🌸",
+            "Ты просто космос! 🌌",
+            "I love you, me and you! 🎶",
+            "Самая лучшая девочка на Земле! ⭐",
+            "Твоя улыбка просто бесценна! 😍",
+            "Оставайся всегда такой же классной! 💎",
+            "С тобой общение — чистый кайф! ⚡"
+        ];
+
+        function getLove() {
+            const out = document.getElementById('output');
+            const rand = phrases[Math.floor(Math.random() * phrases.length)];
+            out.textContent = rand;
+            
+            // Большой взрыв сердечек по экрану при клике на генератор
+            for(let i=0; i<15; i++) {
+                setTimeout(spawnBackgroundHeart, i * 80);
+            }
+        }
+
+        // Фоновые падающие элементы
+        function spawnBackgroundHeart() {
+            const h = document.createElement('div');
+            h.classList.add('heart');
+            h.innerHTML = ['❤️','💖','💕','✨','🌸'][Math.floor(Math.random() * 5)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = '-50px';
+            h.style.fontSize = Math.random() * 15 + 18 + 'px';
+            h.style.animation = `fall ${Math.random() * 2 + 3}s linear forwards`;
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+
+        // КРУТОЙ КЛИК: Взрыв частиц ИМЕННО из места клика вверх
+        document.addEventListener('click', (e) => {
+            if(e.target.tagName === 'BUTTON') return; // Чтобы кнопкам не мешать
+            
+            for(let i=0; i<5; i++) {
+                const clickH = document.createElement('div');
+                clickH.classList.add('heart');
+                clickH.innerHTML = ['❤️','💖','✨'][Math.floor(Math.random() * 3)];
+                clickH.style.left = e.clientX + 'px';
+                clickH.style.top = e.clientY + 'px';
+                
+                // Случайное направление разлета вверх и в бока
+                const x = (Math.random() - 0.5) * 150 + 'px';
+                const y = -(Math.random() * 150 + 50) + 'px';
+                clickH.style.setProperty('--x', x);
+                clickH.style.setProperty('--y', y);
+                
+                clickH.style.animation = 'floatUp 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards';
+                document.body.appendChild(clickH);
+                setTimeout(() => clickH.remove(), 800);
+            }
+        });
+
+        // УМНОЕ ГЕНЕРИРОВАНИЕ РАЗНЫХ ПРИЧИН
+        const words1 = ["стиль", "вайб", "характер", "смех", "ум", "вкус в музыке", "юмор", "взгляд"];
+        const words2 = ["просто пушка 🔥", "нереально вдохновляет ✨", "заряжает позитивом ⚡", "это 100/10 💎", "уникален сам по себе 🪐", "делает тебя особенной 🌸"];
+
+        const ul = document.getElementById('reasons-list');
+        for (let i = 11; i <= 200; i++) {
+            let li = document.createElement('li');
+            const w1 = words1[i % words1.length];
+            const w2 = words2[(i + 2) % words2.length];
+            li.innerHTML = `${i}. Потому что твой <b>${w1}</b> — это ${w2} <span style="float:right; opacity:0.4;">(Факт №${i})</span>`;
+            ul.appendChild(li);
+        }
+    </script>
+</body>
+</html>
